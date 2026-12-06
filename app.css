@@ -1,0 +1,46 @@
+/* Home screen app shell. Tokens stand in for the ones the Claude dashboard supplies. */
+:root{
+  --color-bg:#f5f4f0;--color-fg:#16181d;--color-fg-muted:#5f646e;--color-panel:#ffffff;--color-border-line:#e6e4de;
+  --color-ok:#0e7f46;--color-bad:#b93b28;--color-warn:#734500;
+  --cds-border:#e6e4de;--cds-chart-grid:rgba(22,24,29,.08);--cds-text-secondary:#5f646e;
+  --cds-surface-popover:#ffffff;--cds-shadow-popover:0 10px 30px -10px rgba(10,12,20,.25),0 0 0 1px rgba(10,12,20,.06);
+  --cds-font-size-caption:13px;--cds-font-size-heading:17px;--cds-font-size-title:22px;--cds-font-weight-medium:600;
+  --cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;
+  --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  --font-anthropic-serif:"New York",ui-serif,"Iowan Old Style",Georgia,serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --color-bg:#0c0d10;--color-fg:#ecedef;--color-fg-muted:#999ea8;--color-panel:#15171c;--color-border-line:#272a32;
+  --color-ok:#46d290;--color-bad:#ff806c;--color-warn:#db9300;
+  --cds-border:#272a32;--cds-chart-grid:rgba(236,237,239,.09);--cds-text-secondary:#999ea8;
+  --cds-surface-popover:#1d2026;--cds-shadow-popover:0 10px 30px -10px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);
+}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--color-bg)}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+#dash-root{padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 28px) max(16px,env(safe-area-inset-left));max-width:1200px;margin:0 auto}
+#dash-root .pm{margin:0 auto}
+.dash-select{font:inherit;padding:7px 30px 7px 12px;border:1px solid var(--color-border-line);border-radius:10px;background:var(--color-bg);color:var(--color-fg);min-width:0;max-width:100%}
+.dash-skeleton{opacity:.35}
+#dash-root [hidden]{display:none!important}
+/* The app only shows: adding or removing claims and moving places happens in the Claude version. */
+.pmapp #wf-add,.pmapp #wf-claims td.pm-noprint,.pmapp #wf-claims th:last-child,.pmapp #wf-unsaved,.pmapp #vend-unsaved{display:none!important}
+.pmapp #vend-table select{pointer-events:none;-webkit-appearance:none;appearance:none;border-color:transparent;background:none;padding-left:0}
+/* Footer */
+.app-foot{margin:34px auto 0;max-width:1200px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;color:var(--color-fg-muted);font-size:13px;text-align:center}
+.app-foot button{font:inherit;color:inherit;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.app-foot p{flex-basis:100%;margin:0}
+/* Unlock screen */
+.lock{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#111318;color:#f4f3ef}
+.lock-card{width:100%;max-width:360px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.lock-card img{width:84px;height:84px;border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.lock-card h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:30px;margin:6px 0 0;letter-spacing:-.02em}
+.lock-card p{margin:0;color:#a9adb6;font-size:15px;line-height:1.45}
+.lock-card form{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.lock-card input[type=password]{font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#f4f3ef;outline:none;text-align:center}
+.lock-card input[type=password]:focus{border-color:#8c9bff}
+.lock-card button{font:inherit;font-size:17px;font-weight:600;padding:14px;border-radius:14px;border:0;background:#5468ff;color:#fff;cursor:pointer}
+.lock-card button[disabled]{opacity:.6}
+.lock-card label{display:flex;gap:8px;align-items:center;justify-content:center;color:#a9adb6;font-size:14px}
+.lock-err{color:#ff8c78!important}
+.boot{min-height:100vh;display:flex;align-items:center;justify-content:center;color:var(--color-fg-muted);font-size:15px}
